@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../public/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../css/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1322,6 +1322,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#compas_cra.equilibrium.apply_force" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;apply_force
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#compas_cra.equilibrium.cra_penalty_problem" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1829,6 +1840,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#compas_cra.equilibrium.apply_force" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;apply_force
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#compas_cra.equilibrium.cra_penalty_problem" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2094,6 +2116,109 @@
 
 
 <h2 id="compas_cra.equilibrium-functions">Functions:<a href="#compas_cra.equilibrium-functions" class="headerlink" title="Permanent link">¤</a></h2>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="compas_cra.equilibrium.apply_force" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-function"></code>            <span class="doc doc-object-name doc-function-name">apply_force</span>
+
+
+<a href="#compas_cra.equilibrium.apply_force" class="headerlink" title="Permanent link">¤</a></h3>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">apply_force</span><span class="p">(</span><span class="n">assembly</span><span class="p">,</span> <span class="n">node</span><span class="p">,</span> <span class="n">force</span><span class="p">,</span> <span class="n">point</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Apply an external force and moment to a block.</p>
+<p>The load is stored on the node and added to the self-weight by
+:func:<code>external_force_setup</code>, so every solver takes it into account.
+Repeated calls on the same block add up.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+            <b><code>assembly</code></b>
+              (<code>:class:`~compas_assembly.datastructures.Assembly`</code>)
+          –
+          <div class="doc-md-description">
+            <p>The rigid block assembly.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+            <b><code>node</code></b>
+              (<code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></code>)
+          –
+          <div class="doc-md-description">
+            <p>The node of the loaded block.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+            <b><code>force</code></b>
+              (<code>list of float</code>)
+          –
+          <div class="doc-md-description">
+            <p><code>[fx, fy, fz, mx, my, mz]</code>, in world coordinates.
+The solvers convert no units: give the load in the units of the self-weight,
+<code>volume * density</code>, and the forces of the solution come out in the same units.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+            <b><code>point</code></b>
+              (<code>:class:`~compas.geometry.Point`</code>, default:
+                  <code>None</code>
+)
+          –
+          <div class="doc-md-description">
+            <p>The point the force acts through, and that the moments are taken about.
+Defaults to the centre of mass of the block, the point the equilibrium
+equations take moments about.</p>
+          </div>
+        </li>
+    </ul>
+
+
+<p><span class="doc-section-title">Returns:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+              <code>None</code>
+          –
+          <div class="doc-md-description">
+            
+          </div>
+        </li>
+    </ul>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+              <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError">ValueError</a></code>
+            –
+          <div class="doc-md-description">
+            <p>If <code>force</code> does not have six components.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+              <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError">KeyError</a></code>
+            –
+          <div class="doc-md-description">
+            <p>If <code>node</code> is not in the assembly.</p>
+          </div>
+        </li>
+    </ul>
+
+
+<details class="note" open>
+  <summary>Notes</summary>
+  <p>A load on a support has no effect: supports have no equilibrium equations.</p>
+</details>
+          
+
+    </div>
+
+</div>
 
 <div class="doc doc-object doc-function">
 
@@ -2500,6 +2625,8 @@ solution vector (<code>nv</code>, <code>nfree</code>, <code>f</code>, <code>q</c
     <div class="doc doc-contents ">
 
         <p>Set up external force vector.</p>
+<p>The self-weight of a block is <code>volume * density</code>, downwards, and the loads
+of :func:<code>apply_force</code> are added to it. No units are converted.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -3199,10 +3326,10 @@ a diagonal quadratic with the historical component weights.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "content.footnote.tooltips", "navigation.expand", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "search.highlight", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "content.footnote.tooltips", "navigation.expand", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "search.highlight", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
