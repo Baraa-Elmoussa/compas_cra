@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+* `compas` is capped below 3: compas 3.0 moved `cross_vectors` out of `compas.geometry`, and `compas_assembly` 0.7.1 (the latest) still imports it from there, so no compas_cra import works with it.
+
 ### Removed
 
 ## [0.8.0] 2026-08-29

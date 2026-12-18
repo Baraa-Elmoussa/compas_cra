@@ -41,7 +41,8 @@ classifiers = [
 
 # scikit-build-core reads no requirements.txt, so the dependencies live here.
 dependencies = [
-    "compas>=2.4",
+    # compas 3 moved cross_vectors out of compas.geometry, which compas_assembly 0.7.1 still imports
+    "compas>=2.4,<3",
     "compas_assembly>=0.7.0",
     "numpy>=1.24",
     "scipy>=1.10",
