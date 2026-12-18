@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+* `compas_cra.equilibrium.apply_force` applies an external force and moment `[fx, fy, fz, mx, my, mz]` to a block, optionally through a given point, on top of its self-weight, for every solver. No units are converted: the load is in the units of `volume * density`, and so are the forces of the solution.
+
 ### Changed
 
 ### Removed

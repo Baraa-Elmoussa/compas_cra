@@ -58,8 +58,66 @@ def friction_setup(assembly, mu, penalty=False, friction_net=False):
     return afr
 
 
+def apply_force(assembly, node, force, point=None):
+    """Apply an external force and moment to a block.
+
+    The load is stored on the node and added to the self-weight by
+    :func:`external_force_setup`, so every solver takes it into account.
+    Repeated calls on the same block add up.
+
+    Parameters
+    ----------
+    assembly : :class:`~compas_assembly.datastructures.Assembly`
+        The rigid block assembly.
+    node : int
+        The node of the loaded block.
+    force : list of float
+        ``[fx, fy, fz, mx, my, mz]``, in world coordinates.
+        The solvers convert no units: give the load in the units of the self-weight,
+        ``volume * density``, and the forces of the solution come out in the same units.
+    point : :class:`~compas.geometry.Point`, optional
+        The point the force acts through, and that the moments are taken about.
+        Defaults to the centre of mass of the block, the point the equilibrium
+        equations take moments about.
+
+    Returns
+    -------
+    None
+
+    Raises
+    ------
+    ValueError
+        If ``force`` does not have six components.
+    KeyError
+        If ``node`` is not in the assembly.
+
+    Notes
+    -----
+    A load on a support has no effect: supports have no equilibrium equations.
+
+    """
+    if len(force) != 6:
+        raise ValueError("force should be [fx, fy, fz, mx, my, mz], got {} components".format(len(force)))
+    if not assembly.graph.has_node(node):
+        raise KeyError("node {} is not in the assembly".format(node))
+
+    force = [float(value) for value in force]
+    if point is not None:
+        # the moment about the centre of mass: the moment about the point, plus r x F
+        center = assembly.node_block(node).center()
+        r = [point[axis] - center[axis] for axis in range(3)]
+        moment = cross_vectors(r, force[:3])
+        force = force[:3] + [force[3 + axis] + moment[axis] for axis in range(3)]
+
+    load = assembly.graph.node_attribute(node, "external_force") or [0.0] * 6
+    assembly.graph.node_attribute(node, "external_force", [a + b for a, b in zip(load, force)])
+
+
 def external_force_setup(assembly, density):
     """Set up external force vector.
+
+    The self-weight of a block is ``volume * density``, downwards, and the loads
+    of :func:`apply_force` are added to it. No units are converted.
 
     Parameters
     ----------
@@ -86,6 +144,9 @@ def external_force_setup(assembly, density):
         index = key_index[node]
         p[index][2] = -block.volume() * (block.attributes["density"] if "density" in block.attributes else density)
         print((block.attributes["density"] if "density" in block.attributes else density))
+        load = assembly.graph.node_attribute(node, "external_force")
+        if load:
+            p[index] = [a + b for a, b in zip(p[index], load)]
 
     p = np.array(p, dtype=float)
     p = p[free, :].reshape((-1, 1), order="C")
