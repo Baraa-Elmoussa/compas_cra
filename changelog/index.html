@@ -3420,6 +3420,9 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li><code>compas_cra.equilibrium.apply_force</code> applies an external force and moment <code>[fx, fy, fz, mx, my, mz]</code> to a block, optionally through a given point, on top of its self-weight, for every solver. No units are converted: the load is in the units of <code>volume * density</code>, and so are the forces of the solution.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">¤</a></h3>
+<ul>
+<li><code>compas</code> is capped below 3: compas 3.0 moved <code>cross_vectors</code> out of <code>compas.geometry</code>, and <code>compas_assembly</code> 0.7.1 (the latest) still imports it from there, so no compas_cra import works with it.</li>
+</ul>
 <h3 id="removed">Removed<a class="headerlink" href="#removed" title="Permanent link">¤</a></h3>
 <h2 id="080-2026-08-29">[0.8.0] 2026-08-29<a class="headerlink" href="#080-2026-08-29" title="Permanent link">¤</a></h2>
 <h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">¤</a></h3>
